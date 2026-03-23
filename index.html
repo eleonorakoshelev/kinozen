@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinozen — Studio bien-être</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5f0eb;
+    --clay: #d4c5b5;
+    --stone: #8a7e74;
+    --earth: #5c524a;
+    --deep: #2c2622;
+    --sage: #8b9e7e;
+    --sage-light: #c8d4bf;
+    --warm: #c9a87c;
+    --cream: #faf8f5;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--deep);
+    background: var(--cream);
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--clay);
+    padding: 0 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--deep);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--stone);
+    font-size: 0.82rem; letter-spacing: 0.08em;
+    text-transform: uppercase; font-weight: 400;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--deep); }
+  .hamburger {
+    display: none; cursor: pointer; background: none; border: none;
+    flex-direction: column; gap: 5px; padding: 5px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 1.5px; background: var(--deep);
+    transition: 0.3s;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1588286840104-8957b019727f?w=1600&q=80') center/cover;
+    filter: brightness(0.4);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; padding: 2rem; }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+  .hero-tagline {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-address {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 0.6rem;
+  }
+  .hero-founder {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.65);
+  }
+  .hero-cta {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 0.9rem 2.5rem;
+    background: #fff;
+    color: var(--deep);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .hero-cta:hover { background: var(--sage-light); transform: translateY(-2px); }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+    color: var(--deep);
+  }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 500px;
+  }
+  .about-img {
+    background: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=900&q=80') center/cover;
+  }
+  .about-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4rem;
+    background: var(--sand);
+  }
+  .about-text p {
+    color: var(--stone);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+
+  /* SERVICES */
+  #services { background: var(--cream); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .service-card {
+    background: white;
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--clay);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(44, 38, 34, 0.08);
+  }
+  .service-card h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: var(--deep);
+  }
+  .service-card p {
+    color: var(--stone);
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+  }
+  .service-card .price-list { list-style: none; }
+  .service-card .price-list li {
+    display: flex; justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--sand);
+    font-size: 0.88rem;
+    color: var(--earth);
+  }
+  .service-card .price-list li:last-child { border-bottom: none; }
+  .service-card .price-list .price { font-weight: 500; color: var(--sage); white-space: nowrap; margin-left: 1rem; }
+  .service-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    background: var(--sage-light);
+    color: var(--earth);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  /* GALLERY */
+  #galerie { background: var(--sand); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 280px 280px;
+    gap: 0.8rem;
+    margin-top: 3rem;
+  }
+  .gallery-grid .gal-item {
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-grid .gal-item:first-child {
+    grid-row: span 2;
+  }
+  .gallery-grid .gal-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s;
+    display: block;
+  }
+  .gallery-grid .gal-item:hover img { transform: scale(1.05); }
+  .img-credit {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.5));
+    color: rgba(255,255,255,0.7);
+    font-size: 0.65rem;
+    padding: 1.5rem 0.8rem 0.5rem;
+    letter-spacing: 0.03em;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gal-item:hover .img-credit { opacity: 1; }
+
+  /* SCHEDULE */
+  #calendrier { background: var(--cream); }
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+  }
+  .schedule-table th {
+    text-align: left;
+    padding: 1rem 0.8rem;
+    border-bottom: 2px solid var(--deep);
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--earth);
+  }
+  .schedule-table td {
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--sand);
+    color: var(--stone);
+  }
+  .schedule-table tr:hover td { background: var(--sand); }
+  .schedule-table .time-col {
+    font-weight: 500;
+    color: var(--deep);
+    white-space: nowrap;
+  }
+  .events { margin-top: 3rem; }
+  .event-item {
+    display: flex; gap: 1.5rem; align-items: baseline;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--sand);
+  }
+  .event-date {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--sage);
+    white-space: nowrap;
+    min-width: 100px;
+  }
+  .event-name { color: var(--earth); font-size: 0.95rem; }
+
+  /* FAQ */
+  #aide { background: var(--sand); }
+  .faq-item {
+    border-bottom: 1px solid var(--clay);
+    padding: 1.5rem 0;
+  }
+  .faq-q {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--deep);
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem;
+  }
+  .faq-q::after {
+    content: '+';
+    font-family: var(--sans);
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--stone);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .faq-q.open::after { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    color: var(--stone);
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+  .faq-a.open {
+    max-height: 200px;
+    padding-top: 1rem;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--cream); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+  .contact-info-block { margin-bottom: 2rem; }
+  .contact-info-block h4 {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .contact-info-block p {
+    color: var(--earth);
+    font-size: 0.95rem;
+  }
+  .hours-list { list-style: none; }
+  .hours-list li {
+    display: flex; justify-content: space-between;
+    padding: 0.4rem 0;
+    font-size: 0.9rem;
+    color: var(--earth);
+  }
+  .contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--clay);
+    background: white;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--deep);
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--sage);
+  }
+  .contact-form textarea { resize: vertical; min-height: 120px; }
+  .contact-form button {
+    padding: 0.9rem 2.5rem;
+    background: var(--deep);
+    color: var(--cream);
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .contact-form button:hover { background: var(--earth); }
+
+  /* NOTICE IA */
+  #notice-ia {
+    background: var(--sand);
+    padding: 4rem 2rem;
+  }
+  .notice-content { max-width: 700px; margin: 0 auto; }
+  .notice-content ul { list-style: none; margin-top: 1.5rem; }
+  .notice-content li {
+    padding: 0.6rem 0 0.6rem 1.5rem;
+    position: relative;
+    color: var(--stone);
+    font-size: 0.92rem;
+  }
+  .notice-content li::before {
+    content: '\2013';
+    position: absolute; left: 0;
+    color: var(--sage);
+  }
+  .notice-footer {
+    margin-top: 1.5rem;
+    font-style: italic;
+    color: var(--stone);
+    font-size: 0.9rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    color: var(--clay);
+    padding: 3rem 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  footer .footer-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: absolute; top: 70px; left: 0; right: 0;
+      background: rgba(250, 248, 245, 0.97);
+      padding: 2rem;
+      border-bottom: 1px solid var(--clay);
+    }
+    .about-strip { grid-template-columns: 1fr; }
+    .about-img { min-height: 300px; }
+    .about-text { padding: 2.5rem 1.5rem; }
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .gallery-grid .gal-item { height: 200px; }
+    .gallery-grid .gal-item:first-child { grid-row: auto; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .schedule-table { font-size: 0.75rem; }
+    .schedule-table th, .schedule-table td { padding: 0.5rem 0.4rem; }
+    section { padding: 4rem 1.5rem; }
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#accueil" class="nav-logo">KINOZEN</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#calendrier">Calendrier</a></li>
+    <li><a href="#aide">Aide</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#notice-ia">Notice IA</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-content fade-in">
+    <h1>Kinozen</h1>
+    <p class="hero-tagline">L'équilibre entre le mouvement et l'esprit.</p>
+    <p class="hero-address">456, rue Duluth Est — Montréal, Plateau Mont-Royal</p>
+    <p class="hero-founder">Fondé par Eleonora Koshelev, kinésiologue certifiée</p>
+    <a href="#services" class="hero-cta">Découvrir nos services</a>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip">
+  <div class="about-img"></div>
+  <div class="about-text fade-in">
+    <p class="section-label">Notre mission</p>
+    <h2 class="section-title">À propos</h2>
+    <p>Kinozen est né d'une vision simple : rendre le bien-être accessible, personnalisé et ancré dans la science du mouvement. Notre studio réunit sous un même toit la kinésiologie, le pilates et le yoga pour offrir une approche globale de la santé.</p>
+    <p>Que vous soyez en réadaptation après une blessure, à la recherche d'un meilleur équilibre postural ou simplement en quête d'un espace pour bouger et respirer, notre équipe vous accompagne avec expertise et bienveillance.</p>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container fade-in">
+    <p class="section-label">Ce que nous offrons</p>
+    <h2 class="section-title">Services</h2>
+    <p style="color: var(--stone); max-width: 600px; margin-bottom: 1rem;">Pilates, yoga et kinésiologie sous un même toit. Des soins personnalisés pour vous accompagner vers un mieux-être durable.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-badge">Spécialité</span>
+        <h3>Kinésiologie et réadaptation</h3>
+        <p>Évaluation complète de votre condition physique et programme personnalisé — blessure, condition chronique ou remise en forme.</p>
+        <ul class="price-list">
+          <li><span>Évaluation posturale et fonctionnelle</span></li>
+          <li><span>Réadaptation sur mesure</span></li>
+          <li><span>Suivi post-blessure (CNESST, SAAQ)</span></li>
+          <li><span>Consultation individuelle (60 min)</span><span class="price">95 $</span></li>
+          <li><span>Forfait 5 séances</span><span class="price">425 $</span></li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="service-badge">Mouvement</span>
+        <h3>Pilates</h3>
+        <p>Renforcez votre corps en profondeur grâce à nos cours au sol et sur réformeur. Idéal pour la posture, la souplesse et la stabilité du tronc.</p>
+        <ul class="price-list">
+          <li><span>Pilates au sol — Groupe (50 min)</span><span class="price">25 $</span></li>
+          <li><span>Pilates réformeur — Semi-privé (50 min)</span><span class="price">45 $</span></li>
+          <li><span>Pilates privé (50 min)</span><span class="price">75 $</span></li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="service-badge">Équilibre</span>
+        <h3>Yoga</h3>
+        <p>Des cours offerts dans un environnement calme et bienveillant, adaptés à tous les niveaux.</p>
+        <ul class="price-list">
+          <li><span>Vinyasa Flow (60 min)</span><span class="price">22 $</span></li>
+          <li><span>Yin Yoga / Restauratif (75 min)</span><span class="price">22 $</span></li>
+          <li><span>Yoga doux (60 min)</span><span class="price">20 $</span></li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="service-badge">Découverte</span>
+        <h3>Ateliers bien-être</h3>
+        <p>Ateliers thématiques ponctuels : gestion du stress, respiration, méditation guidée et mobilité. Consultez le calendrier pour les prochaines dates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="container fade-in">
+    <p class="section-label">Notre espace</p>
+    <h2 class="section-title">Galerie</h2>
+    <div class="gallery-grid">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=800&q=80" alt="Studio de yoga lumineux">
+        <div class="img-credit">Photo : Unsplash</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Cours de pilates">
+        <div class="img-credit">Photo : Unsplash</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" alt="Posture de yoga">
+        <div class="img-credit">Photo : Unsplash</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=80" alt="Séance de réadaptation">
+        <div class="img-credit">Photo : Unsplash</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80" alt="Méditation et bien-être">
+        <div class="img-credit">Photo : Unsplash</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDRIER -->
+<section id="calendrier">
+  <div class="container fade-in">
+    <p class="section-label">Planifier votre visite</p>
+    <h2 class="section-title">Horaire — Printemps 2026</h2>
+    <div style="overflow-x: auto;">
+      <table class="schedule-table">
+        <thead>
+          <tr><th>Heure</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="time-col">7 h 00</td><td>Yoga Vinyasa</td><td>—</td><td>Yoga Vinyasa</td><td>—</td><td>Yoga doux</td><td>—</td></tr>
+          <tr><td class="time-col">9 h 00</td><td>Pilates sol</td><td>Pilates réformeur</td><td>Pilates sol</td><td>Pilates réformeur</td><td>Pilates sol</td><td>Yoga Yin</td></tr>
+          <tr><td class="time-col">12 h 00</td><td>Yoga doux</td><td>—</td><td>Yin Yoga</td><td>—</td><td>—</td><td>Pilates sol</td></tr>
+          <tr><td class="time-col">17 h 30</td><td>Pilates réformeur</td><td>Yoga Vinyasa</td><td>Pilates réformeur</td><td>Yoga Vinyasa</td><td>—</td><td>—</td></tr>
+          <tr><td class="time-col">19 h 00</td><td>Yin Yoga</td><td>Pilates sol</td><td>Yoga Vinyasa</td><td>Pilates sol</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="events">
+      <h3 style="font-family: var(--serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 1rem;">Événements à venir</h3>
+      <div class="event-item">
+        <span class="event-date">29 mars</span>
+        <span class="event-name">Atelier Mobilité et posture — gratuit pour les membres</span>
+      </div>
+      <div class="event-item">
+        <span class="event-date">12 avril</span>
+        <span class="event-name">Atelier Gestion du stress par la respiration</span>
+      </div>
+      <div class="event-item">
+        <span class="event-date">3 mai</span>
+        <span class="event-name">Journée portes ouvertes Kinozen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AIDE / FAQ -->
+<section id="aide">
+  <div class="container fade-in">
+    <p class="section-label">Besoin d'aide?</p>
+    <h2 class="section-title">Questions fréquentes</h2>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Est-ce que j'ai besoin d'une référence médicale pour consulter en kinésiologie?</div>
+      <div class="faq-a">Non. La kinésiologie est accessible sans ordonnance. Toutefois, si vous êtes référé par un médecin ou un physiothérapeute, nous collaborons avec votre équipe de soins.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Est-ce que les séances sont couvertes par les assurances?</div>
+      <div class="faq-a">Oui. Nos kinésiologues sont membres de la Fédération des kinésiologues du Québec (FKQ). La plupart des assureurs couvrent la kinésiologie. Vérifiez auprès de votre assureur.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Je suis débutant(e), est-ce que vos cours sont pour moi?</div>
+      <div class="faq-a">Absolument. Tous nos cours sont adaptés à différents niveaux. Nos instructeurs offrent des modifications pour chaque exercice.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Quelle est votre politique d'annulation?</div>
+      <div class="faq-a">Nous demandons un préavis de 24 heures pour toute annulation. Les annulations tardives ou absences sans préavis sont facturées à 100 %.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Comment me rendre au studio?</div>
+      <div class="faq-a">Nous sommes situés sur la rue Duluth Est, à quelques pas du métro Mont-Royal. Stationnement sur rue disponible. Supports à vélos devant le studio.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container fade-in">
+    <p class="section-label">Nous joindre</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-block">
+          <h4>Adresse</h4>
+          <p>456, rue Duluth Est<br>Montréal (QC) H2L 1A5</p>
+        </div>
+        <div class="contact-info-block">
+          <h4>Téléphone</h4>
+          <p>(514) 555-0123</p>
+        </div>
+        <div class="contact-info-block">
+          <h4>Courriel</h4>
+          <p>info@kinozen.ca</p>
+        </div>
+        <div class="contact-info-block">
+          <h4>Instagram</h4>
+          <p>@kinozen.mtl</p>
+        </div>
+        <div class="contact-info-block">
+          <h4>Heures d'ouverture</h4>
+          <ul class="hours-list">
+            <li><span>Lundi – Vendredi</span><span>7 h à 21 h</span></li>
+            <li><span>Samedi</span><span>8 h à 17 h</span></li>
+            <li><span>Dimanche</span><span>9 h à 15 h</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="contact-form">
+        <input type="text" placeholder="Nom complet">
+        <input type="email" placeholder="Courriel">
+        <input type="text" placeholder="Sujet">
+        <textarea placeholder="Votre message..."></textarea>
+        <button type="button">Envoyer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICE IA -->
+<section id="notice-ia">
+  <div class="notice-content fade-in">
+    <p class="section-label">Transparence</p>
+    <h2 class="section-title">Utilisation de l'intelligence artificielle</h2>
+    <p style="color: var(--stone);">Chez Kinozen, nous utilisons certains outils d'intelligence artificielle pour améliorer nos services et notre efficacité opérationnelle :</p>
+    <ul>
+      <li><strong>Création de contenu</strong> — Certains textes de notre site web et de nos communications ont été rédigés ou bonifiés à l'aide d'outils d'IA générative.</li>
+      <li><strong>Gestion des rendez-vous</strong> — Notre système de réservation utilise des fonctions automatisées pour optimiser les plages horaires.</li>
+      <li><strong>Programmes d'exercices</strong> — Nos kinésiologues peuvent utiliser des outils d'IA comme aide à la planification de programmes, tout en validant chaque recommandation selon leur expertise professionnelle.</li>
+    </ul>
+    <p class="notice-footer">L'IA est un outil d'aide. Toutes les décisions cliniques et professionnelles sont prises par nos spécialistes qualifiés.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-name">KINOZEN</p>
+  <p>© 2026 Kinozen — Studio bien-être | Eleonora Koshelev</p>
+  <p style="margin-top: 0.5rem; font-size: 0.78rem;">456, rue Duluth Est, Montréal (QC)</p>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    el.classList.toggle('open');
+    el.nextElementSibling.classList.toggle('open');
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
